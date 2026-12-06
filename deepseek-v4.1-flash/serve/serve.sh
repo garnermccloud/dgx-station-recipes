@@ -336,6 +336,7 @@ start_vllm() {
     --attention-config '{"indexer_kv_dtype": "mxfp4", "indexer_sparse_logits": true}' \
     --tool-call-parser deepseek_v41 --reasoning-parser deepseek_v41 --enable-auto-tool-choice \
     --long-prefill-token-threshold 6144 --enable-prefix-caching "${spec[@]}" \
+    --enable-per-request-metrics --per-request-spec-decode-metrics=summary --enable-force-include-usage \
     --cudagraph-capture-sizes 1 2 4 6 8 12 16 18 20 24 28 32 36 40 48 56 64 72 80 96 128 144 160 192 224 256 \
     --override-generation-config '{"temperature": 1.0, "top_p": 0.95}' \
     --default-chat-template-kwargs "{\"reasoning_effort\":\"$DS41_EFFORT\"}" "${offload[@]}" \
